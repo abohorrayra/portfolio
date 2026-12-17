@@ -124,7 +124,7 @@ export default function Home() {
           <p className="mt-6 max-w-[58ch] text-lg leading-relaxed md:text-xl">{ui.intro[lang]}</p>
           <p className="mt-3 text-slate">{ui.where[lang]}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href={`mailto:${EMAIL}`} className="rounded-full bg-majorelle px-6 py-3 font-semibold text-white hover:opacity-90">{ui.contact[lang]}</a>
+            <a href={`mailto:${EMAIL}`} className="rounded-full bg-majorelle px-6 py-3 font-semibold text-paper hover:opacity-90">{ui.contact[lang]}</a>
             <a href="#projets" className="rounded-full border border-ink/30 px-6 py-3 font-semibold hover:border-ink">{ui.seeWork[lang]}</a>
           </div>
 
