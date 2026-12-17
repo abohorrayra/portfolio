@@ -12,8 +12,8 @@ export type Project = {
 };
 
 // Replaced with the real GitHub username when the repo is pushed.
-export const GITHUB_USER = "YOUR_GITHUB_USERNAME";
-export const EMAIL = "YOUR_CONTACT_EMAIL";
+export const GITHUB_USER = "abohorrayra";
+export const EMAIL = "mohamedahnaimou@gmail.com";
 
 export const ui = {
   role: {
