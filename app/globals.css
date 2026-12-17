@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #f2f3f7;
+  --ink: #12182b;
+  --slate: #5a6377;
+  --line: #d5d9e3;
+  --majorelle: #2f45c5;
+  --saffron: #c9861f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #10142a;
+    --ink: #e9ecf5;
+    --slate: #9aa3b8;
+    --line: #2a3150;
+    --majorelle: #8495ff;
+    --saffron: #f0b85a;
+  }
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--majorelle);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* One orchestrated moment: data pulses travel the hero pipeline once on load. */
+.pulse { offset-rotate: 0deg; opacity: 0; animation: travel 2.4s cubic-bezier(.5,0,.3,1) forwards; }
+.pulse.d2 { animation-delay: .5s; }
+.pulse.d3 { animation-delay: .9s; }
+.pulse.d4 { animation-delay: 1.3s; }
+@keyframes travel {
+  0% { offset-distance: 0%; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+.node-lit { animation: lit .5s ease-out forwards; animation-delay: var(--lit, 2s); }
+@keyframes lit { to { stroke: var(--majorelle); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .pulse { display: none; }
+  .node-lit { animation: none; stroke: var(--majorelle); }
+}
